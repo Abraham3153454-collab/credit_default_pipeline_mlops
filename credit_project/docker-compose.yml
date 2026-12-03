@@ -1,0 +1,13 @@
+services:
+  airflow-credit:
+    build: .  
+    image: mi-airflow-credit 
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./data:/opt/airflow/data
+    command: standalone
