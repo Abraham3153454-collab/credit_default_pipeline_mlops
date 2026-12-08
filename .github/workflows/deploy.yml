@@ -1,4 +1,4 @@
-name: Deploy Credit API AWS ECS V2
+name: Deploy Credit API AWS ECS V3
 
 on:
   push:
@@ -26,8 +26,8 @@ jobs:
     - name: Configure AWS credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
-        aws-access-key-id: ${{ secrets.KEYACCESSAMS }}
-        aws-secret-access-key: ${{ secrets.SECRETACCESSAMS }}
+        aws-access-key-id: ${{ secrets.KEYACCESSAWS }}
+        aws-secret-access-key: ${{ secrets.KEYACCESSAWS }}
         aws-region: us-east-2
 
     - name: Login to ECR
