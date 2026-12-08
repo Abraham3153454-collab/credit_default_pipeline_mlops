@@ -1,4 +1,4 @@
-name: Deploy Credit API AWS ECS
+name: Deploy Credit API AWS ECS V2
 
 on:
   push:
