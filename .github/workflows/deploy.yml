@@ -1,0 +1,51 @@
+name: Deploy Credit API AWS ECS V2
+
+on:
+  push:
+     branches: [ "main" ]
+     paths:
+       - 'credit_api/**'
+
+env:
+  AWS_REGION: us-east-2
+  ECR_REPOSITORY: pipeline-api-credit-default
+  ECS_SERVICE: credit-api-task-service-7an3s9o1
+  ECS_CLUSTER: credit-api-cluster
+  ECS_TASK_DEFINITION: credit-api-task
+
+jobs:
+  deploy:
+    name: Build and Deploy
+    runs-on: ubuntu-latest
+
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Configure AWS credentials
+      run: |
+        aws configure set aws_access_key_id ${{ secrets.KEYACCESSAMS }}
+        aws configure set aws_secret_access_key ${{ secrets.SECRETACCESSAMS }}
+        aws configure set default.region ${{ env.AWS_REGION }}
+
+    - name: Login to ECR
+      id: login-ecr 
+      uses: aws-actions/amazon-ecr-login@v1
+
+    - name: Build, tag and push image to ECR
+      id: build-image
+      env:
+        ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        IMAGE_TAG: ${{ github.sha }}
+      run: |
+        cd credit_api
+        docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+        docker tag $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG $ECR_REGISTRY/$ECR_REPOSITORY:latest
+        docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+        docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+        echo "image = $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> $GITHUB_OUTPUT
+
+    - name: Force new deployment on ECS
+      run: |
+        aws ecs update-service --cluster ${{ env.ECS_CLUSTER }} --service ${{ env.ECS_SERVICE }} --force-new-deployment
