@@ -1,3 +1,4 @@
+# CI/CD test - actualización para disparar el workflow
 from fastapi import FastAPI
 from pydantic import BaseModel
 import pickle
