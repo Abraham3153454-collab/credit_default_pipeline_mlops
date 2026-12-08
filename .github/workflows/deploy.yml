@@ -24,10 +24,11 @@ jobs:
       uses: actions/checkout@v3
 
     - name: Configure AWS credentials
-      run: |
-        aws configure set aws_access_key_id ${{ secrets.KEYACCESSAMS }}
-        aws configure set aws_secret_access_key ${{ secrets.SECRETACCESSAMS }}
-        aws configure set default.region ${{ env.AWS_REGION }}
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.KEYACCESSAMS }}
+        aws-secret-access-key: ${{ secrets.SECRETACCESSAMS }}
+        aws-region: us-east-2
 
     - name: Login to ECR
       id: login-ecr 
