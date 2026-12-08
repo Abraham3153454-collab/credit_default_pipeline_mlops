@@ -1,4 +1,4 @@
-# CI/CD test - actualización para disparar el workflow V3
+# CI/CD test - actualización para disparar el workflow V4
 from fastapi import FastAPI
 from pydantic import BaseModel
 import pickle
